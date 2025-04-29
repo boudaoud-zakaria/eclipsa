@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Account {
+  id           String   @id @default(uuid())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  codePatient  String   @unique
+  status       String   // "patient", "admin", etc.
+  isAdmin      Boolean  @default(false)
+  
+  // Relation to PatientAssessment
+  assessments  PatientAssessment[]
+}
+
+model PatientAssessment {
+  id           String   @id @default(uuid())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Foreign key to Account
+  accountId    String
+  account      Account  @relation(fields: [accountId], references: [id])
+  
+  // Tension artérielle
+  paSys        String
+  paDia        String
+  
+  // Poids
+  poids        Int
+  
+  // Protéinurie
+  proteinurie  String // "-", "+", "++", "+++"
+  
+  // Symptômes
+  cephalees    Boolean @default(false)
+  nausees      Boolean @default(false)
+  troubles     Boolean @default(false)
+  brulures     Boolean @default(false)
+  
+  // Mouvements fœtaux
+  proteinurie2 String // "-", "+"
+}

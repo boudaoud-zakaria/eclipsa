@@ -1,0 +1,40 @@
+/* Center everything inside the scanner */
+#reader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  
+  /* Style the camera box */
+  #reader__scan_region {
+    border-radius: 16px !important;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* Optional: Change scan box border */
+  #reader__scan_region > div {
+    border: 2px solid #4CAF50 !important;
+    border-radius: 16px !important;
+  }
+  
+  /* Center the buttons */
+  #reader__dashboard_section_csr,
+  #reader__dashboard_section_swaplink {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  
+  /* Optional: style buttons */
+  button {
+    border-radius: 12px;
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+  }
+  
