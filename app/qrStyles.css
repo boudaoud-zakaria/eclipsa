@@ -5,6 +5,11 @@
     align-items: center;
     flex-direction: column;
     border-radius: 16px;
+    max-height: 90%;
+    margin-top: 5%;
+    width: 100%;
+    font-size: small;
+    padding-top: 5px;
   }
   
   /* Style the camera box */
@@ -19,6 +24,7 @@
   #reader__scan_region > div {
     border: 2px solid #4CAF50 !important;
     border-radius: 16px !important;
+    margin: 10px;
   }
   
   /* Center the buttons */
@@ -36,5 +42,6 @@
     background-color: #4CAF50;
     color: white;
     border: none;
+    margin: 10px;
   }
   
