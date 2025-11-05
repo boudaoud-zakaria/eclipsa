@@ -59,7 +59,7 @@ export default function Home() {
             <br />
             <button className='h-12 bg-gradient-to-r from-pink-100 mt-4 via-purple-400 via-50% to-pink-100 rounded-3xl shadow-2xl w-[80%] text-xl' type="submit">Valider</button>
             {/* <br /> */}
-            <button className='h-12 bg-gradient-to-r mt-5 from-pink-100 via-purple-400 via-50% to-pink-100 rounded-3xl shadow-2xl w-[80%] text-xl' onClick={()=>setStatus(true)} >QR code</button>
+            {/* <button className='h-12 bg-gradient-to-r mt-5 from-pink-100 via-purple-400 via-50% to-pink-100 rounded-3xl shadow-2xl w-[80%] text-xl' onClick={()=>setStatus(true)} >QR code</button> */}
             </form>
           ) : (
             <div className='h-[100%] max-h-full w-[100%]  flex flex-col justify-around items-center pt-20'>

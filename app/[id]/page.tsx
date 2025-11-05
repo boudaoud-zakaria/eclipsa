@@ -1,23 +1,16 @@
 import ClientHandller from "@/view/clientHandller";
-import { type Metadata } from "next";
 import React from "react";
 
 // Use Next.js standard types
 // import { PageProps } from "next/types";
 
 // Keep your original props type
-type Props = {
-  params: {
-    id: string;
-  };
-};
 
-export default function Page({ params }: Props) {
+
+export default function Page({ params }: { params: { id: string } }) {
   return <ClientHandller id={params.id} />;
+  // return(
+  //   <div>data value : {params.id}</div>
+  // )
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return {
-    title: `Client ${params.id}`,
-  };
-}
