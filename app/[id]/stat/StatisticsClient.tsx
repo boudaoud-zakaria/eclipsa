@@ -104,7 +104,7 @@ export default function StatisticsClient({ initialData }: Props) {
                     rigthOrderData.map((data) => {
                         const date = new Date(data.createdAt);
                         return (
-                            <div key={data.id} className={`m-10 border-2 text-gray-400 border-gray-400 shadow-xl rounded-3xl mb-2 mt-5 p-5 w-full ${Number(data.paSys) > 140 || Number(data.paDia) > 90 || data.proteinurie === "+++" ? 'bg-gradient-to-r from-red-50 via-red-200 via-50% to-red-50' : 'bg-gradient-to-r from-green-50 via-green-200 via-50% to-green-50'} `}>
+                            <div key={data.id} className={`m-10 border-2 text-gray-400 border-gray-400 shadow-xl rounded-3xl mb-2 mt-5 p-5 w-full ${Number(data.paSys) >= 140 || Number(data.paDia) >= 90 || data.proteinurie === "+++" ? 'bg-gradient-to-r from-red-50 via-red-200 via-50% to-red-50' : 'bg-gradient-to-r from-green-50 via-green-200 via-50% to-green-50'} `}>
                                 <ul className='w-full text-center'>
                                     <li className='text-gray-400 text-xl font-bold'>
                                         {date.getDate()} / {date.getMonth() + 1} / {date.getFullYear()} {t.at} {date.getHours()}:{date.getMinutes().toString().padStart(2, '0')}

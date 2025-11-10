@@ -99,9 +99,9 @@ export default function Form({ id, onFormChange , onResult, language }: FormProp
                 // Process the alert logic
                 if (Number(paSys) > 140 && Number(paDia) < 90)
                     onFormChange(`Tension artérielle : ( pa sys ) est plus que 140 !${selected === "+++" ? ' avec protéinurie = +++ !':selected === "++" ? ' avec protéinurie = ++ !':''}`)
-                else if (Number(paDia) > 90 && Number(paSys) < 140)
+                else if (Number(paDia) >= 90 && Number(paSys) < 140)
                     onFormChange(`Tension artérielle : ( pa dia ) est plus que 90 ! ${selected === "+++" ? ' avec protéinurie = +++ !':selected === "++" ? ' avec protéinurie = ++ !':''}`)
-                else if (Number(paDia) > 90 && Number(paSys) > 140)
+                else if (Number(paDia) >= 90 && Number(paSys) >= 140)
                     onFormChange(`Tension artérielle : ( pa dia ) est plus que 90 et ( pa sys ) plus que 140 ! ${selected === "+++" ? ' avec protéinurie = +++ !':selected === "++" ? ' avec protéinurie = ++ !':''}`)
                 else if (selected === "+++" && Number(paDia) < 90 && Number(paSys) < 140)
                     onFormChange(`protéinurie est plus que : +++ !`)
@@ -213,7 +213,7 @@ export default function Form({ id, onFormChange , onResult, language }: FormProp
                 <input
                     type="range"
                     min={20}
-                    max={40}
+                    max={120}
                     value={poids}
                     required
                     onChange={(e) => setPoids(Number(e.currentTarget.value))}
