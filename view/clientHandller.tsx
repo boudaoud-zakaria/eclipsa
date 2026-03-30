@@ -112,7 +112,7 @@ export default function ClientHandller({id} : dataType) {
               <div className={`w-[80%] h-[70%] ${alert === "0" ? 'bg-gradient-to-r from-pink-50 via-purple-200 via-50% to-pink-50 border-4 border-purple-300' : alert === "1" ? 'bg-gradient-to-r from-green-50 via-green-200 via-50% to-green-50 border-4 border-green-300' :  'bg-gradient-to-r from-red-50 via-red-200 via-50% to-red-50 border-2 border-red-600'} rounded-4xl flex items-center justify-around`}>
                   <a href={`/${id}/stat`}  className='text-2xl text-gray-400 font-bold'><LuArchive /></a>
                   <button className='text-4xl text-gray-400 font-bold' onClick={()=>{setAlert("0")}}><IoHomeOutline /></button>
-                  <button className='text-3xl text-gray-400 font-bold'><IoIosContact /></button>
+                  <a href={'/help'} className='text-3xl text-gray-400 font-bold'><IoIosContact /></a>
               </div>
           </div>
       </div>
