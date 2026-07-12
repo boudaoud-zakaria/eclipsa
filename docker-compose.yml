@@ -6,7 +6,7 @@ services:
     container_name: eclipsa-app
     restart: always
     ports:
-      - "3000:3000"
+      - "3002:3000"
     volumes:
       - ./prisma:/app/prisma
     environment:
